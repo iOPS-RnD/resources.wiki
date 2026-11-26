@@ -5,13 +5,15 @@
 
 A **Bidding Zone** is a market-based method for managing power transmission congestion. It defines an area within which electricity can be traded without accounting for internal transmission constraints. Bidding Zones are central to electricity market design in Europe and other liberalized electricity markets. They are typically composed of one or more **Scheduling Areas**, which are operated by a single System Operator, usually a **Transmission System Operator (TSO)**.
 
-The definition for Bidding Zone used in the CGMES Network Code Profile (NCP) extension is:
+The definition for Bidding Zone used in the [CGMES Network Code Profile (NCP) extension](https://github.com/entsoe/NC-AP) is:
 
 > **"A bidding zone is a market-based method for handling power transmission congestion. It consists of scheduling areas that include the relevant production (supply) and consumption (demand) to form an electrical area with the same market price without capacity allocation."**
 
 The definition for Scheduling Area used in the CGMES NCP extension is:
 
-> **"An area where production and/or consumption of energy can be forecasted, scheduled, and measured. The area is operated by only one system operator, typically a Transmission System Operator (TSO). The area can consist of a sub-area, which has the same definition as the main area, but can be operated by another system operator (typically a DSO or CDSO). A substation is the smallest grouping that can be included in the area. The area size should be considered in terms of the possibility of accumulated reading (settlement metering) and the capability of operating as an island."**
+> **"An area where production and/or consumption of energy can be forecasted, scheduled and measured. The area is operated by only one system operator, typically a Transmission System Operator (TSO). The area can consist of a sub area, which has the same definition as the main area, but it can be operated by another system operator (typically Distributed System Operator (DSO) or a Closed Distributed System Operator (CDSO)). This includes microgrid concept. A substation is the smallest grouping that can be included in the area. The area size should be considered in terms of the possibility of accumulated reading (settlement metering) and the capability of operating as an island."**
+
+Source and licence: see the [acknowledgements](https://github.com/iOPS-RnD/resources/blob/main/ACKNOWLEDGEMENTS.adoc).
 
 ------------------------------------------------------------------------
 
@@ -30,7 +32,7 @@ Most European countries define their Bidding Zones along national borders. In th
 - **Sweden** and **Italy** are divided into multiple fixed Bidding Zones based on structural congestion.
 - **Denmark** operates with two fixed Bidding Zones (East and West), although it is one Control Area.
 - **Norway** uses dynamic Bidding Zones that can shift depending on operational congestion.
-- **Germany** is a special case: although it is one Bidding Zone, it is operated by four TSOs, each responsible for a **Scheduling Area** within that Bidding Zone. A complete list of the Bidding Zone can be found here: <https://www.entsoe.eu/data/energy-identification-codes-eic/eic-area-codes-map/>
+- **Germany** is a special case: although it is one Bidding Zone, it is operated by four TSOs, each responsible for a **Scheduling Area** within that Bidding Zone. A complete list of the Bidding Zone can be found here: <https://www.entsoe.eu/data/energy-identification-codes-eic/>
 
 ------------------------------------------------------------------------
 
@@ -56,11 +58,11 @@ In Common Information Model (CIM) extensions:
 
 ### CIM Modeling Perspective
 
-| Concept                 | Description                                                                                                                                    |
-|-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| `GeographicalRegion`    | "A geographical region of a power system network model." Typically represents countries, as required by CGMES.                                 |
-| `SubGeographicalRegion` | "A subset of a geographical region." Used for grouping substations for navigation or visualization purposes only.                              |
-| `ControlArea`           | \<"def to big to be included"\> Represents the equipment under the control of a System Operator and is associated with operational power flow. |
+| Concept                 | Description                                                                                                                                                                                                                                      |
+|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `GeographicalRegion`    | "A geographical region of a power system network model." Typically represents countries, as required by CGMES.                                                                                                                                   |
+| `SubGeographicalRegion` | "A subset of a geographical region." Used for grouping substations for navigation or visualization purposes only.                                                                                                                                |
+| `ControlArea`           | Definition: `ControlArea` in the [CGMES Equipment vocabulary](https://github.com/entsoe/CGMES-AP/tree/main/CGMES/RDFS) (ENTSO-E). Represents the equipment under the control of a System Operator and is associated with operational power flow. |
 
 The **Common Grid Model (CGM)** defined in the Network Code relies primarily on the concept of **Bidding Zones**. However, a clear distinction between **Bidding Zone**, **Control Area**, and **Scheduling Area** is essential in modeling, market design, and regulatory compliance.
 
